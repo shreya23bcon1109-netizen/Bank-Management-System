@@ -1,0 +1,143 @@
+#include <iostream>
+#include <unordered_map>
+#include <string>
+using namespace std;
+
+class BankAccount {
+private:
+    string accountHolder;
+    int accountNumber;
+    double balance;
+
+public:
+    BankAccount() : accountHolder(""), accountNumber(0), balance(0.0) {}
+
+    BankAccount(string name, int accNum, double initialBalance) {
+        accountHolder = name;
+        accountNumber = accNum;
+        balance = (initialBalance >= 0) ? initialBalance : 0;
+    }
+
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            cout << "₹" << amount << " deposited successfully.\n";
+        } else {
+            cout << "Invalid deposit amount!\n";
+        }
+    }
+
+    void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            cout << "₹" << amount << " withdrawn successfully.\n";
+        } else {
+            cout << "Insufficient balance or invalid amount!\n";
+        }
+    }
+
+    void displayAccount() const {
+        cout << "\nAccount Holder: " << accountHolder << endl;
+        cout << "Account Number: " << accountNumber << endl;
+        cout << "Balance: ₹" << balance << endl;
+    }
+
+    int getAccountNumber() const {
+        return accountNumber;
+    }
+};
+
+int main() {
+    unordered_map<int, BankAccount> accounts;
+    int choice;
+
+    while (true) {
+        cout << "\n=== Bank Management System ===\n";
+        cout << "1. Create Account\n";
+        cout << "2. Deposit Money\n";
+        cout << "3. Withdraw Money\n";
+        cout << "4. Display Account Details\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            string name;
+            int accNum;
+            double initialBalance;
+
+            cout << "Enter Account Holder Name: ";
+            cin.ignore();
+            getline(cin, name);
+
+            cout << "Enter Account Number: ";
+            cin >> accNum;
+
+            if (accounts.find(accNum) != accounts.end()) {
+                cout << "Account already exists!\n";
+                continue;
+            }
+
+            cout << "Enter Initial Balance: ";
+            cin >> initialBalance;
+
+            accounts[accNum] = BankAccount(name, accNum, initialBalance);
+            cout << "Account created successfully!\n";
+        }
+
+        else if (choice == 2) {
+            int accNum;
+            double amount;
+
+            cout << "Enter Account Number: ";
+            cin >> accNum;
+
+            if (accounts.find(accNum) != accounts.end()) {
+                cout << "Enter Deposit Amount: ";
+                cin >> amount;
+                accounts[accNum].deposit(amount);
+            } else {
+                cout << "Account not found!\n";
+            }
+        }
+
+        else if (choice == 3) {
+            int accNum;
+            double amount;
+
+            cout << "Enter Account Number: ";
+            cin >> accNum;
+
+            if (accounts.find(accNum) != accounts.end()) {
+                cout << "Enter Withdrawal Amount: ";
+                cin >> amount;
+                accounts[accNum].withdraw(amount);
+            } else {
+                cout << "Account not found!\n";
+            }
+        }
+
+        else if (choice == 4) {
+            int accNum;
+            cout << "Enter Account Number: ";
+            cin >> accNum;
+
+            if (accounts.find(accNum) != accounts.end()) {
+                accounts[accNum].displayAccount();
+            } else {
+                cout << "Account not found!\n";
+            }
+        }
+
+        else if (choice == 5) {
+            cout << "Exiting the system. Thank you!\n";
+            break;
+        }
+
+        else {
+            cout << "Invalid choice! Please try again.\n";
+        }
+    }
+
+    return 0;
+}
